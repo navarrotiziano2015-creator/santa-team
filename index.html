@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>☴❮⟞Დ𝙎𝖺͜͡𝗇𝗍𝖺'𝗌 𝑪𝗅𝗎𝖻 — 𝑻𝘦𝘢̑𝘮¡🥛🎅ᆜ୲</title>
+  <style>
+    :root {
+      --bg-dark: #091814;
+      --bg-mid: #132c24;
+      --red: #d62828;
+      --red-glow: rgba(214, 40, 40, 0.45);
+      --gold: #ffd166;
+      --green: #2a9d8f;
+      --card-bg: rgba(12, 27, 23, 0.86);
+      --text: #f7f9f8;
+      --muted: #cfe3dc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(214, 40, 40, 0.25), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(255, 209, 102, 0.2), transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(27, 94, 66, 0.55), transparent 60%),
+        linear-gradient(160deg, var(--bg-dark), var(--bg-mid), #0b1e1a);
+      overflow-x: hidden;
+      position: relative;
+      padding-top: 44px;
+      padding-bottom: 60px;
+    }
+
+    /* Guirnalda de luces navideñas arriba */
+    .lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 10px;
+      z-index: 20;
+      pointer-events: none;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent);
+    }
+
+    .bulb {
+      width: 12px;
+      height: 18px;
+      border-radius: 50% 50% 45% 45%;
+      position: relative;
+      animation: blink 1.6s infinite alternate ease-in-out;
+    }
+
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 3px;
+      width: 6px;
+      height: 6px;
+      background: #222;
+      border-radius: 2px;
+    }
+
+    .bulb:nth-child(4n+1) { background: #ff4d4d; box-shadow: 0 0 12px #ff4d4d; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 0 12px #ffd166; animation-delay: 0.35s; }
+    .bulb:nth-child(4n+3) { background: #4cc9f0; box-shadow: 0 0 12px #4cc9f0; animation-delay: 0.7s; }
+    .bulb:nth-child(4n+4) { background: #52b788; box-shadow: 0 0 12px #52b788; animation-delay: 1.05s; }
+
+    @keyframes blink {
+      0% { opacity: 0.35; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* Fondo de copos y emojis navideños animados */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .flake {
+      position: absolute;
+      top: -10%;
+      color: rgba(255, 255, 255, 0.9);
+      user-select: none;
+      animation: fall linear infinite;
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(50vh) translateX(22px) rotate(180deg);
+      }
+      100% {
+        transform: translateY(110vh) translateX(-18px) rotate(360deg);
+      }
+    }
+
+    /* Decoraciones laterales flotantes */
+    .decor-corner {
+      position: fixed;
+      font-size: 2rem;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.85;
+      animation: sway 3.2s ease-in-out infinite alternate;
+    }
+
+    .decor-tl { top: 36px; left: 10px; }
+    .decor-tr { top: 36px; right: 10px; animation-delay: 0.8s; }
+    .decor-bl { bottom: 12px; left: 12px; animation-delay: 1.3s; }
+    .decor-br { bottom: 12px; right: 12px; animation-delay: 1.9s; }
+
+    @keyframes sway {
+      from { transform: rotate(-8deg) scale(1); }
+      to { transform: rotate(8deg) scale(1.08); }
+    }
+
+    /* Contenedor principal */
+    .container {
+      position: relative;
+      z-index: 5;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    .hero {
+      text-align: center;
+      background: linear-gradient(145deg, rgba(168, 32, 32, 0.32), rgba(18, 52, 41, 0.72));
+      border: 2px solid rgba(255, 209, 102, 0.55);
+      border-radius: 24px;
+      padding: 28px 18px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(255, 209, 102, 0.14);
+      backdrop-filter: blur(8px);
+      margin-bottom: 22px;
+    }
+
+    .ribbon {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      border: 1px solid var(--gold);
+      box-shadow: 0 0 14px var(--red-glow);
+    }
+
+    .team-title {
+      font-size: clamp(1.55rem, 6.2vw, 2.75rem);
+      line-height: 1.22;
+      font-weight: 800;
+      color: var(--gold);
+      text-shadow:
+        0 0 14px rgba(255, 209, 102, 0.45),
+        0 4px 14px rgba(0, 0, 0, 0.65);
+      word-break: break-word;
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .join-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #e63946, #b51724);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 15px 26px;
+      border-radius: 16px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 8px 24px var(--red-glow), 0 0 18px rgba(255, 209, 102, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      max-width: 100%;
+      text-align: center;
+    }
+
+    .join-btn:hover,
+    .join-btn:active {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(230, 57, 70, 0.65), 0 0 26px rgba(255, 209, 102, 0.5);
+    }
+
+    .rules-card {
+      background: var(--card-bg);
+      border: 1.5px solid rgba(255, 209, 102, 0.35);
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(8px);
+    }
+
+    .rules-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(255, 209, 102, 0.35);
+    }
+
+    .rules-header h2 {
+      font-size: 1.15rem;
+      color: var(--gold);
+    }
+
+    .rules-text {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: inherit;
+      font-size: 0.94rem;
+      line-height: 1.58;
+      color: var(--text);
+    }
+
+    .role-note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(42, 157, 143, 0.18);
+      border-left: 4px solid var(--gold);
+      color: #e9f5f0;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .bottom-cta {
+      margin-top: 24px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Guirnalda de luces -->
+  <div class="lights" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <!-- Decoraciones navideñas en esquinas -->
+  <div class="decor-corner decor-tl" aria-hidden="true">🎄🎅</div>
+  <div class="decor-corner decor-tr" aria-hidden="true">🦌🔔</div>
+  <div class="decor-corner decor-bl" aria-hidden="true">🎁❄️</div>
+  <div class="decor-corner decor-br" aria-hidden="true">🍪🥛</div>
+
+  <!-- Capa de nieve y decoraciones cayendo -->
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="ribbon">🎄 EDICIÓN NAVIDEÑA • TEAM 🎄</div>
+      <h1 class="team-title">☴❮⟞Დ𝙎𝖺͜͡𝗇𝗍𝖺'𝗌 𝑪𝗅𝗎𝖻 — 𝑻𝘦𝘢̑𝘮¡🥛🎅ᆜ୲</h1>
+      <p class="hero-sub">
+        Team elaborado el <strong>26/10/2025</strong> • En este team <strong>puedes tener y hacer cualquier rol</strong> que quieras.
+      </p>
+      <a class="join-btn" href="https://chat.whatsapp.com/KQkvAMhq3hS2OQangMbDk9?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">
+        🎅 Unirse al ☴❮⟞Დ𝙎𝖺͜͡𝗇𝗍𝖺'𝗌 𝑪𝗅𝗎𝖻 — 𝑻𝘦𝘢̑𝘮¡🥛🎅ᆜ୲
+      </a>
+    </header>
+
+    <section class="rules-card" aria-label="Reglas del team">
+      <div class="rules-header">
+        <h2>📜 Reglas oficiales</h2>
+        <span>❄️🎄</span>
+      </div>
+
+      <pre class="rules-text">♯❄   ¡𝑾𝗘𝖫𝗖𝗢𝗠𝖤! —
+──────────〣୨ 🎅୧〣───────────
+                      ☴❮⟞Დ𝙎𝖺͜͡𝗇𝗍𝖺'𝗌 𝑪𝗅𝗎𝖻 — 𝑻𝘦𝘢̑𝘮¡ᆜ୲ 
+🥛—𝘽𝗎ᥱ𝗇 𝖽𝗂ᥲ,𝗇𝗈𝖼𝗁ᥱ𝗌,𝗍ᥲ𝗋𝖽ᥱ𝗌,ᥱ𝗌 𝗎𝗇 𝗀𝗎𝗌𝗍𝗈 𝗍ᥱ𝗇ᥱ𝗋𝗍ᥱ ᥱ𝗇 ᥱ𝗌𝗍𝖾 𝗍ᥱᥲ𝗆 𝗍𝗇
+𝖯𝗋ᥱ𝖼𝗂ᥲ𝖽𝗈 𝗈𝗉𝗂𝗈.𝗔𝗊𝗎𝗂 𝗌𝗈𝗆𝗈𝗌 𝗖𝗮𝗿𝗿𝗲-𝗈𝗐𝗇ᥱ𝗋,𝗔𝗸𝗮𝗻𝗲 𝘁𝗲𝗻𝗱𝗼-ᥲ𝖽𝗆𝗂𝗇
+𝗥𝗶𝗻 𝗶𝘁𝗼𝘀𝗵𝗶/𝗬𝗮𝘀𝗵𝗶𝗿𝗼 𝗻𝗲𝗻𝗲-ᥲ𝖽𝗆𝗂𝗇.— 🦌
+— 
+🍪— 𝗘𝗌𝗍ᥱ 𝗍ᥱᥲ𝗆 𝖲ᥱ 𝖼𝗋ᥱ𝗈 ᥱ𝗇 𝟮𝟲/𝟭𝟬/𝟮𝟬𝟮𝟱 𝗒 𝗍𝗎𝗏𝗈 𝗏ᥲ𝗋𝗂ᥲ𝗌 ᥱ𝗍ᥲ𝗉ᥲ𝗌 𝗒
+𝖯𝗈𝗅ᥱ𝗆𝗍𝗂𝖼ᥲ𝗌 𝗊𝗎𝖾 𝗌𝗂𝗀𝗎ᥱ𝗇 𝖼𝗈𝗆𝗈 𝗺𝗲𝗺𝗼𝗿𝗶𝗮 ᥱ𝗇 𝗲𝗹 𝘁𝗲𝗮𝗺.
+ᥲ 𝗌𝗂 𝗊𝗎𝖾 𝗌𝗂𝗀𝗎𝗂ᥱ𝗇𝗍ᥱ𝗆ᥱ𝗇𝗍ᥱ 𝖽ᥲ𝗋ᥱ 𝗅ᥲ𝗌 𝗋ᥱ𝗀𝗅ᥲ𝗌=
+
+· 𝗡𝗢 𝗣𝗘𝗥𝗠𝗜𝗧𝗜𝗗𝗢 
+
+🚫- 𝘚ᥱ𝘳 𝘪𝘳𝘳𝘦𝘴𝘱𝘦𝘵𝘶𝘰𝘴𝘰
+(𝑆𝙚𝙧𝙡𝙤 𝙙𝙚𝙢𝙪𝙚𝙨𝙩𝙧𝙖 𝙦𝙪𝙚 𝙩𝙪𝙨 𝙛𝙤𝙧𝙢𝙖𝙨 𝙙𝙚 𝙨𝙚𝙧 𝙨𝙤𝙡𝙤 𝙙𝙖𝙧𝙞𝙖𝙣 𝙥𝙧𝙤𝙗𝙡𝙚𝙢𝙖𝙨
+𝑷𝘰𝘳 𝘭𝘰 𝘵𝘢𝘯𝘵𝘰,𝙝𝙖𝙮 𝙪𝙣𝙖 𝙙𝙞𝙛𝙚𝙧𝙚𝙣𝙘𝙞𝙖 𝙚𝙣𝙩𝙧𝙚 𝙨𝙚𝙧 𝙞𝙧𝙧𝙚𝙨𝙥𝙚𝙩𝙪𝙤𝙨𝙤 𝙙𝙚 𝙢𝙖𝙣𝙚-
+𝙧𝙖 𝙝𝙪𝙢𝙤𝙧𝙞́𝙨𝙩𝙞𝙘𝙖 𝙮 𝙤𝙩𝙧𝙖 𝙚𝙨 𝙨𝙚𝙧 𝙪𝙣 𝘤𝘰𝘮𝘱𝘭𝘦𝘵𝘰 𝘪𝘯𝘮𝘢𝘥𝘶𝘳𝘰 𝙦𝙪𝙚 𝙣𝙤 𝙧𝙚𝙨𝙥𝙚𝙩𝙖
+𝙉𝙤𝙧𝙢𝙖𝙡𝙢𝙚𝙣𝙩𝙚 𝙡𝙤𝙨 𝙜𝙪𝙨𝙩𝙤𝙨,𝙥𝙚𝙧𝙨𝙤𝙣𝙖𝙡𝙞𝙙𝙖𝙙𝙚𝙨,𝙥𝙧𝙤𝙗𝙡𝙚𝙢𝙖𝙨,)
+──────〣〣─────
+🚫- 𝘕𝘚𝘍𝘞 
+("𝗡𝗼𝘁 𝗦𝗮𝗳𝗲 𝗙𝗼𝗿 𝗪𝗼𝗿𝗸" 𝘌𝘴 𝘤𝘰𝘯𝘵𝘦𝘯𝘪𝘥𝘰 𝘤𝘶𝘦𝘴𝘵𝘪𝘰𝘯𝘢𝘣𝘭𝘦,𝘴𝘪 𝘴𝘦 𝘦𝘯𝘷𝘪𝘢 𝘴𝘵𝘪𝘤𝘬𝘦𝘳𝘴,
+𝘢𝘶𝘥𝘪𝘰𝘴,𝘷𝘪𝘥𝘦𝘰𝘴,𝘤𝘰𝘮𝘦𝘯𝘵𝘢𝘳𝘪𝘰𝘴 𝘦𝘹𝘱𝘭𝘪𝘤𝘪𝘵𝘰𝘴,𝘰 𝘭𝘪𝘯𝘬𝘴 𝘦 𝘦𝘯𝘭𝘢𝘤𝘦𝘴 𝘥𝘦 𝘢𝘭𝘨𝘶𝘯 𝘵𝘦𝘮𝘢
+𝘕𝘴𝘧𝘸,𝙙𝙞𝙧𝙚𝙘𝙩𝙖𝙢𝙚𝙣𝙩𝙚 𝙩𝙚𝙣𝙙𝙧𝙖 𝙙𝙤𝙨 𝙖𝙙𝙫𝙚𝙧𝙩𝙚𝙣𝙘𝙞𝙖𝙨 𝙮 𝙨𝙚𝙧𝙖 𝙚𝙭𝙥𝙤𝙣𝙞𝙙𝙤 𝙥𝙤𝙧
+𝙑𝙞𝙙𝙚𝙤𝙨)</pre>
+
+      <div class="role-note">
+        🎭 <strong>Roles libres:</strong> En este team puedes tener y hacer cualquier rol que quieras, siempre respetando las normas anteriores.
+      </div>
+
+      <div class="bottom-cta">
+        <a class="join-btn" href="https://chat.whatsapp.com/KQkvAMhq3hS2OQangMbDk9?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">
+          🎄 Unirse al ☴❮⟞Დ𝙎𝖺͜͡𝗇𝗍𝖺'𝗌 𝑪𝗅𝗎𝖻 — 𝑻𝘦𝘢̑𝘮¡🥛🎅ᆜ୲
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const layer = document.getElementById("snowLayer");
+      const symbols = ["❄", "❅", "❆", "🎄", "✨", "🎅", "🍪", "🎁"];
+      const count = 38;
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "flake";
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = Math.random() * 100 + "%";
+        el.style.fontSize = (12 + Math.random() * 16) + "px";
+        el.style.animationDuration = (6 + Math.random() * 9) + "s";
+        el.style.animationDelay = (-Math.random() * 10) + "s";
+        layer.appendChild(el);
+      }
+    })();
+  </script>
+</body>
+</html>
